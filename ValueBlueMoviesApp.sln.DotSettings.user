@@ -3,6 +3,8 @@
   &lt;TestAncestor&gt;
     &lt;TestId&gt;xUnit::4E32F0E3-2799-4F44-BB80-3521C5360BB0::net8.0::Adapters.OmdbApiClient.Tests.Integration.Clients.OmdbApiClientTests.GivenValidSearchQuery_WhenGetListings_ThenReturnsListingsResponse&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::5D175347-F7FB-4B63-A897-0D299BDED9B3::net8.0::Adapters.OmdbApiClient.Tests.Unit.DelegatingHandlers.ErrorLogHandlerTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DE586FB1-C3EE-4D8D-816A-127EA42707EA::net8.0::Movies.Api.Tests.Unit.Middlewares.ExceptionMiddlewareTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DE586FB1-C3EE-4D8D-816A-127EA42707EA::net8.0::Movies.Api.Tests.Unit.Services.MovieSearchServiceTests&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	<s:Boolean x:Key="/Default/UserDictionary/Words/=Omdb/@EntryIndexedValue">True</s:Boolean></wpf:ResourceDictionary>

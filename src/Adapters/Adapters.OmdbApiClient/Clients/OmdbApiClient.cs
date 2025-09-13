@@ -18,12 +18,12 @@ public class OmdbApiClient : IMovieSearchPort
         _settings = settings;
     }
 
-    public async Task<MovieSearchResponse> SearchByToken(string searchToken)
+    public async Task<MovieSearchResponse> SearchByToken(string searchToken, CancellationToken cancellationToken = default)
     {
         using var httpClient = _httpClientFactory.CreateClient(ClientConstants.OmdbApiClientName);
 
         var movieSearchResponse = await httpClient.GetFromJsonAsync<ResponseModels.MovieSearchResponse>(
-            $"?apikey={_settings.ApiKey}&t={searchToken}") ?? throw new InvalidOperationException("Empty response body");
+            $"?apikey={_settings.ApiKey}&t={searchToken}", cancellationToken) ?? throw new InvalidOperationException("Empty response body");
 
         return movieSearchResponse.ToDomain();
     }

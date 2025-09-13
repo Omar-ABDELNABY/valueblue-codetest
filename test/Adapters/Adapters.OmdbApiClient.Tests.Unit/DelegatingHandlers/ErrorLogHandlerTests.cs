@@ -1,4 +1,3 @@
-
 using System.Net;
 using Adapters.OmdbApiClient.DelegatingHandlers;
 using Microsoft.Extensions.Logging;
