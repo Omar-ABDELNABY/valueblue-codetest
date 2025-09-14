@@ -43,7 +43,7 @@ internal class MovieSearchOperationDocument
             SearchToken = op.SearchToken,
             ImdbId = op.ImdbId,
             ProcessingTimeMs = (uint)op.ProcessingTime.TotalMilliseconds,
-            TimeStamp = op.TimeStamp.DateTime.ToUniversalTime(),
+            TimeStamp = op.TimeStamp.UtcDateTime,
             IpAddress = op.IpAddress
         };
 }
