@@ -13,7 +13,7 @@ public class OmdbApiClientTests : TestBase
         var sut = GetService<IMovieSearchPort>();
 
         // Act
-        var response = await sut.SearchByToken(searchToken);
+        var response = await sut.SearchByTokenAsync(searchToken);
 
         // Assert
         Assert.NotNull(response);

@@ -18,7 +18,7 @@ public class OmdbApiClient : IMovieSearchPort
         _settings = settings;
     }
 
-    public async Task<MovieSearchResponse> SearchByToken(string searchToken, CancellationToken cancellationToken = default)
+    public async Task<MovieSearchResponse> SearchByTokenAsync(string searchToken, CancellationToken cancellationToken = default)
     {
         using var httpClient = _httpClientFactory.CreateClient(ClientConstants.OmdbApiClientName);
 

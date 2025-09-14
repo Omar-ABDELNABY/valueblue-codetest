@@ -1,0 +1,15 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=7cb71a8b_002D7aa5_002D42ad_002D9c87_002D4a709acd2893/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="GivenValidSearchQuery_WhenGetListings_ThenReturnsListingsResponse" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::4E32F0E3-2799-4F44-BB80-3521C5360BB0::net8.0::Adapters.OmdbApiClient.Tests.Integration.Clients.OmdbApiClientTests.GivenValidSearchQuery_WhenGetListings_ThenReturnsListingsResponse&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::5D175347-F7FB-4B63-A897-0D299BDED9B3::net8.0::Adapters.OmdbApiClient.Tests.Unit.DelegatingHandlers.ErrorLogHandlerTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DE586FB1-C3EE-4D8D-816A-127EA42707EA::net8.0::Movies.Api.Tests.Unit.Middlewares.ExceptionMiddlewareTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DE586FB1-C3EE-4D8D-816A-127EA42707EA::net8.0::Movies.Api.Tests.Unit.Services.MovieSearchServiceTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9A3DE39F-1BC4-4D30-8D84-5CE1677ECDB1::net8.0::Adapters.MongoDb.Tests.Integration.DataStores.MovieSearchRequestsLogDataStoreTests.AddAsync_Adds&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9A3DE39F-1BC4-4D30-8D84-5CE1677ECDB1::net8.0::Adapters.MongoDb.Tests.Integration.DataStores.MovieSearchRequestsLogDataStoreTests.DeleteAsync_Removes_Item&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9A3DE39F-1BC4-4D30-8D84-5CE1677ECDB1::net8.0::Adapters.MongoDb.Tests.Integration.DataStores.MovieSearchRequestsLogDataStoreTests.SearchByDatePeriodAsync_Returns_ItemsWithinPeriod&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9A3DE39F-1BC4-4D30-8D84-5CE1677ECDB1::net8.0::Adapters.MongoDb.Tests.Integration.DataStores.MovieSearchRequestsLogDataStoreTests.GetAllAsync_Returns_AllAddedItems&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9A3DE39F-1BC4-4D30-8D84-5CE1677ECDB1::net8.0::Adapters.MongoDb.Tests.Integration.DataStores.MovieSearchRequestsLogDataStoreTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DE586FB1-C3EE-4D8D-816A-127EA42707EA::net8.0::Movies.Api.Tests.Unit.Services.SearchRequestLogServiceTests&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

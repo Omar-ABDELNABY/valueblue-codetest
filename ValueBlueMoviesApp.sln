@@ -18,7 +18,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapters.OmdbApiClient.Test
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapters.OmdbApiClient.Tests.Unit", "test\Adapters\Adapters.OmdbApiClient.Tests.Unit\Adapters.OmdbApiClient.Tests.Unit.csproj", "{5D175347-F7FB-4B63-A897-0D299BDED9B3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Movies.Api.Tests.Unit", "test\Movies.Api.Tests.Unit\Movies.Api.Tests.Unit.csproj", "{DE586FB1-C3EE-4D8D-816A-127EA42707EA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Movies.Application.Tests.Unit", "test\Movies.Application.Tests.Unit\Movies.Application.Tests.Unit.csproj", "{DE586FB1-C3EE-4D8D-816A-127EA42707EA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapters.MongoDb", "src\Adapters\Adapters.MongoDb\Adapters.MongoDb.csproj", "{4A8D9386-785E-4442-8086-75DFA97579B6}"
 EndProject

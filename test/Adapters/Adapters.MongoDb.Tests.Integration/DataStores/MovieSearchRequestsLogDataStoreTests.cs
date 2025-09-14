@@ -1,6 +1,7 @@
 using Adapters.MongoDb.Tests.Integration.Extensions;
 using AutoFixture.Xunit2;
 using FluentAssertions;
+using Movies.Domain.Exceptions;
 using Movies.Domain.Models;
 using Movies.Domain.Ports;
 
@@ -68,8 +69,8 @@ public class MovieSearchRequestsLogDataStoreTests : TestBase
         await sut.DeleteAsync(movieSearchRequestLogItem.Id);
 
         // Assert
-        var deletedItem = await sut.GetByIdAsync(movieSearchRequestLogItem.Id);
-        deletedItem.Should().BeNull();
+        var action = async () => await sut.GetByIdAsync(movieSearchRequestLogItem.Id);
+        await action.Should().ThrowExactlyAsync<MovieSearchRequestLogItemNotFoundException>();
     }
 
     [Theory, AutoData]
