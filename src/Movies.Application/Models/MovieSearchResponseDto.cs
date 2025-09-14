@@ -1,6 +1,4 @@
-using Domain = Movies.Domain.Models;
-
-namespace MoviesApi.Models;
+namespace Movies.Application.Models;
 
 public record MovieSearchResponseDto
 {
@@ -22,7 +20,7 @@ public record MovieSearchResponseDto
     public string? ImdbVotes { get; init; }
     public string? ImdbId { get; init; }
 
-    public static MovieSearchResponseDto FromDomainModel(Domain.MovieSearchResponse domainModel)
+    public static MovieSearchResponseDto FromDomainModel(Movies.Domain.Models.MovieSearchResponse domainModel)
         => new()
         {
             Title = domainModel.Title,

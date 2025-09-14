@@ -1,7 +1,11 @@
+using Adapters.MongoDb.Configuration;
+using Adapters.MongoDb.Extensions;
 using Adapters.OmdbApiClient.Configuration;
 using Adapters.OmdbApiClient.Extensions;
+using Movies.Application.Extensions;
+using Movies.Application.Ports;
 using MoviesApi.Middlewares;
-using MoviesApi.Services;
+using MoviesApi.Ports;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,13 +20,17 @@ var configuration = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json", false, true)
     .Build();
 
-var settings = configuration.GetSection("OmdbApiClientAdapterSettings").Get<OmdbApiClientAdapterSettings>()!;
-
 builder.Services.AddLogging(b => b.AddConsole());
 
-builder.Services.AddOmdbApiClientAdapter(settings);
+var omdbApiClientAdapterSettings = configuration.GetSection("OmdbApiClientAdapterSettings").Get<OmdbApiClientAdapterSettings>()!;
+builder.Services.AddOmdbApiClientAdapter(omdbApiClientAdapterSettings);
 
-builder.Services.AddScoped<IMovieSearchService, MovieSearchService>();
+var mongoDbAdapterSettings = configuration.GetSection("MongoDbAdapterSettings").Get<MongoDbAdapterSettings>()!;
+builder.Services.AddMongoDbAdapter(mongoDbAdapterSettings);
+
+builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+builder.Services.AddScoped<IClientInfoProvider, HttpContextClientInfoProvider>();
+builder.Services.AddApplication();
 
 builder.Services.AddControllers();
 

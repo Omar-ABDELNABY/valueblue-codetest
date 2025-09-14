@@ -14,8 +14,9 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\Adapters\Adapters.MongoDb\Adapters.MongoDb.csproj" />
       <ProjectReference Include="..\Adapters\Adapters.OmdbApiClient\Adapters.OmdbApiClient.csproj" />
-      <ProjectReference Include="..\Movies.Domain\Movies.Domain.csproj" />
+      <ProjectReference Include="..\Movies.Application\Movies.Application.csproj" />
     </ItemGroup>
 
     <ItemGroup>
