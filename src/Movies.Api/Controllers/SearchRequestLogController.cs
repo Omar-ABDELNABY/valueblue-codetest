@@ -1,10 +1,13 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Movies.Domain.Ports;
+using MoviesApi.Auth;
 using MoviesApi.Models;
 
 namespace MoviesApi.Controllers;
 
 [Route("/admin/search-request-log")]
+[Authorize(AuthenticationSchemes = ApiKeyAuthenticationOptions.DefaultScheme, Roles = Roles.Admin)]
 public class SearchRequestLogController(IMovieSearchRequestsLogPort movieSearchRequestsLogPort) : ControllerBase
 {
     [HttpGet("get-all")]
