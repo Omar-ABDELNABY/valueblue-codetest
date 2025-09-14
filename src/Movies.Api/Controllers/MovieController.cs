@@ -4,6 +4,7 @@ using MoviesApi.Models;
 
 namespace MoviesApi.Controllers;
 
+[Route("/movies")]
 public class MovieController(IMovieSearchService movieSearchService) : ControllerBase
 {
     [HttpGet("search")]

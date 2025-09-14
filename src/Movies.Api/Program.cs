@@ -34,6 +34,7 @@ builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddScoped<IClientInfoProvider, HttpContextClientInfoProvider>();
 builder.Services.AddApplication();
 
+builder.Services.AddSingleton<IApiKeyStore, AppSettingsApiKeyStore>();
 builder.Services.AddAuthentication(options =>
     {
         options.DefaultAuthenticateScheme = ApiKeyAuthenticationOptions.DefaultScheme;

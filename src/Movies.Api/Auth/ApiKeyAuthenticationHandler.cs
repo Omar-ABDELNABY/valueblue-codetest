@@ -2,7 +2,7 @@ using System.Security.Claims;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Options;
-using MoviesApi.Models;
+using MoviesApi.Ports;
 
 namespace MoviesApi.Auth;
 
@@ -11,13 +11,9 @@ public class ApiKeyAuthenticationHandler(
     ILoggerFactory logger,
     UrlEncoder encoder,
     ISystemClock clock,
-    IConfiguration configuration)
+    IApiKeyStore apiKeyStore)
     : AuthenticationHandler<ApiKeyAuthenticationOptions>(options, logger, encoder, clock)
 {
-    private readonly List<ApiKey> _apiKeys = configuration
-        .GetSection("Authentication:ApiKeys")
-        .Get<List<ApiKey>>() ?? new List<ApiKey>();
-
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
         if (!Request.Headers.TryGetValue(ApiKeyAuthenticationOptions.ApiKeyHeaderName, out var apiKeyHeaderValues))
@@ -26,7 +22,7 @@ public class ApiKeyAuthenticationHandler(
         }
 
         var providedApiKey = apiKeyHeaderValues.FirstOrDefault();
-        var matchedKey = _apiKeys.FirstOrDefault(k => k.Key == providedApiKey);
+        var matchedKey = apiKeyStore.FindByKey(providedApiKey ?? String.Empty);
 
         if (matchedKey == null)
         {

@@ -9,9 +9,8 @@ namespace Adapters.MongoDb.Tests.Integration.DataStores;
 
 public class MovieSearchRequestsLogDataStoreTests : TestBase
 {
-    // TODO: Rename
     [Theory, AutoData]
-    public async Task AddAsync_Adds(MovieSearchRequestLogItem movieSearchRequestLogItem, uint timestampInMilliseconds)
+    public async Task GivenMovieSearchRequestLogItem_WhenAdding_ItemSavedToMongoDb(MovieSearchRequestLogItem movieSearchRequestLogItem, uint timestampInMilliseconds)
     {
         // Arrange
         movieSearchRequestLogItem = movieSearchRequestLogItem with
@@ -31,7 +30,7 @@ public class MovieSearchRequestsLogDataStoreTests : TestBase
     }
 
     [Theory, AutoData]
-    public async Task GetAllAsync_Returns_AllAddedItems(MovieSearchRequestLogItem item1, MovieSearchRequestLogItem item2, uint timestampInMilliseconds)
+    public async Task GetAllAsync_ReturnsAllSavedItems(MovieSearchRequestLogItem item1, MovieSearchRequestLogItem item2, uint timestampInMilliseconds)
     {
         // Arrange
         item1 = item1 with
@@ -58,7 +57,7 @@ public class MovieSearchRequestsLogDataStoreTests : TestBase
     }
 
     [Theory, AutoData]
-    public async Task DeleteAsync_Removes_Item(MovieSearchRequestLogItem movieSearchRequestLogItem)
+    public async Task GivenValidId_WhenDeletingById_RemovesItemFromMongoDB(MovieSearchRequestLogItem movieSearchRequestLogItem)
     {
         // Arrange
         var sut = GetService<IMovieSearchRequestsLogPort>();
@@ -74,7 +73,7 @@ public class MovieSearchRequestsLogDataStoreTests : TestBase
     }
 
     [Theory, AutoData]
-    public async Task SearchByDatePeriodAsync_Returns_ItemsWithinPeriod(
+    public async Task GivenValidFromAndToDates_WhenSearchingByDatePeriodAsync_ReturnsItemsWithinPeriod(
         MovieSearchRequestLogItem item1,
         MovieSearchRequestLogItem item2,
         MovieSearchRequestLogItem item3,
@@ -105,7 +104,7 @@ public class MovieSearchRequestsLogDataStoreTests : TestBase
     }
 
     [Theory, AutoData]
-    public async Task GetMovieSearchDailyUsageAsync_Returns_CorrectCounts(
+    public async Task WhenGettingMovieSearchDailyUsage_ReturnsCorrectCounts(
         MovieSearchRequestLogItem item1Day1,
         MovieSearchRequestLogItem item2Day1,
         MovieSearchRequestLogItem itemDay2,
