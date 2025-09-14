@@ -26,6 +26,7 @@ public class ExceptionMiddleware(ILogger<ExceptionMiddleware> logger) : IMiddlew
                 AuthenticationException => HttpStatusCode.Unauthorized,
                 UnauthorizedAccessException => HttpStatusCode.Forbidden,
                 MovieNotFoundException => HttpStatusCode.NotFound,
+                MovieSearchRequestLogItemNotFoundException => HttpStatusCode.NotFound,
                 _ => HttpStatusCode.InternalServerError
             };
 

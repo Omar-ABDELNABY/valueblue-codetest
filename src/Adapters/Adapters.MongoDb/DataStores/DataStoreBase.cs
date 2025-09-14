@@ -25,7 +25,7 @@ internal abstract class DataStoreBase
         }
         catch (Exception ex)
         {
-            throw new DataStoreException("Unexpected repository failure", ex);
+            throw new DataStoreException($"MongoDB Error {ex.Message}", ex);
         }
     }
 

@@ -2,6 +2,7 @@ using Adapters.MongoDb.Configuration;
 using Adapters.MongoDb.Models;
 using MongoDB.Bson;
 using MongoDB.Driver;
+using Movies.Domain.Exceptions;
 using Movies.Domain.Models;
 using Movies.Domain.Ports;
 
@@ -25,12 +26,12 @@ internal sealed class MovieSearchRequestsLogDataStore(MongoDbAdapterSettings set
             return documents.Select(d => d.ToDomain()).ToList().AsReadOnly();
         });
 
-    public async Task<MovieSearchRequestLogItem?> GetByIdAsync( Guid id, CancellationToken cancellationToken = default) =>
+    public async Task<MovieSearchRequestLogItem> GetByIdAsync( Guid id, CancellationToken cancellationToken = default) =>
         await ExecuteSafeAsync(async () =>
         {
             var document = await Collection.Find(x => x.Id == id).FirstOrDefaultAsync(cancellationToken);
             return document?.ToDomain();
-        });
+        }) ?? throw new MovieSearchRequestLogItemNotFoundException($"No search log item found with Id: {id}");
 
     public async Task DeleteAsync(Guid id, CancellationToken cancellationToken = default) =>
         await ExecuteSafeAsync(async () => await Collection.DeleteOneAsync(x => x.Id == id, cancellationToken));
@@ -41,49 +42,49 @@ internal sealed class MovieSearchRequestsLogDataStore(MongoDbAdapterSettings set
             var filter = Builders<MovieSearchOperationDocument>.Filter.Gte(d => d.TimeStamp, from.UtcDateTime)
                          & Builders<MovieSearchOperationDocument>.Filter.Lte(d => d.TimeStamp, to.UtcDateTime);
 
-            var docs = await Collection.Find(filter).ToListAsync(cancellationToken);
+            var docs = await Collection.Find(filter).SortBy(d => d.TimeStamp).ToListAsync(cancellationToken);
             return docs.Select(d => d.ToDomain()).ToList();
         });
 
-    public async Task<IReadOnlyList<MovieSearchDailyUsage>> GetMovieSearchDailyUsageAsync(DateOnly from, DateOnly to, CancellationToken cancellationToken = default) =>
-        await ExecuteSafeAsync(async () => await GetMovieSearchDailyUsageInternalAsync(from, to, cancellationToken));
+    public async Task<IReadOnlyList<MovieSearchDailyUsage>> GetMovieSearchDailyUsageAsync(CancellationToken cancellationToken = default) =>
+        await ExecuteSafeAsync(async () => await GetMovieSearchDailyUsageInternalAsync(cancellationToken));
 
-    private async Task<IReadOnlyList<MovieSearchDailyUsage>> GetMovieSearchDailyUsageInternalAsync(DateOnly from, DateOnly to, CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<MovieSearchDailyUsage>> GetMovieSearchDailyUsageInternalAsync(CancellationToken cancellationToken = default)
     {
-        var fromUtc = from.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
-        var toUtc = to.ToDateTime(TimeOnly.MaxValue, DateTimeKind.Utc);
-
-        var match = Builders<MovieSearchOperationDocument>.Filter.Gte(d => d.TimeStamp, fromUtc)
-                    & Builders<MovieSearchOperationDocument>.Filter.Lte(d => d.TimeStamp, toUtc);
-
-        // Use BsonDocument for full aggregation control
         var pipeline = Collection.Aggregate()
-            .Match(match)
-            .Group(
-                new BsonDocument
-                {
-                    { "_id", new BsonDocument
-                        {
-                            { "day", new BsonDocument("$dateToString", new BsonDocument
-                                {
-                                    { "format", "%d-%m-%Y" },
-                                    { "date", "$timestamp" }
-                                })
-                            }
-                        }
-                    },
-                    { "count", new BsonDocument("$sum", 1) }
-                })
-            .Sort(new BsonDocument("_id.day", 1));
+            .Group(new BsonDocument
+            {
+                { "_id", new BsonDocument("$dateTrunc", new BsonDocument
+                    {
+                        { "date", "$timestamp" },
+                        { "unit", "day" }
+                    })
+                },
+                { "count", new BsonDocument("$sum", 1) }
+            })
+            .Sort(new BsonDocument("_id", 1));
 
         var results = await pipeline.ToListAsync(cancellationToken);
 
-        return results
-            .Select(r => new MovieSearchDailyUsage
+        return results.Select(doc =>
+        {
+            var id = doc["_id"];
+            DateTime utcDate;
+
+            if (id.BsonType == BsonType.DateTime)
             {
-                Date = DateOnly.ParseExact(r["_id"]["day"].AsString, "dd-MM-yyyy", null),
-                Count = (uint)r["count"].AsInt32
-            })
-            .ToList();
+                utcDate = id.ToUniversalTime();
+            }
+            else
+            {
+                throw new DataStoreException($"Unexpected _id BSON type: {id.BsonType}. Expected a Date (BsonDateTime) from $dateTrunc.");
+            }
+
+            return new MovieSearchDailyUsage
+            {
+                Date  = DateOnly.FromDateTime(utcDate),
+                Count = (uint)doc["count"].AsInt32
+            };
+        }).ToList();
     }
 }

@@ -1,4 +1,4 @@
-namespace Movies.Application.Models;
+namespace MoviesApi.Models;
 
 public record MovieSearchResponseDto
 {

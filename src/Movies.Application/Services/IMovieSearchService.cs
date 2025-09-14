@@ -1,8 +1,8 @@
-using Movies.Application.Models;
+using Movies.Domain.Models;
 
 namespace Movies.Application.Services;
 
 public interface IMovieSearchService
 {
-    public Task<MovieSearchResponseDto> SearchByTokenAsync(string searchToken, CancellationToken cancellationToken = default);
+    public Task<MovieSearchResponse> SearchByTokenAsync(string searchToken, CancellationToken cancellationToken = default);
 }

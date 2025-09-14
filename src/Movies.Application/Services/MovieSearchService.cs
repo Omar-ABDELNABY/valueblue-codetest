@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using Movies.Application.Models;
 using Movies.Application.Ports;
 using Movies.Common.Providers;
 using Movies.Domain.Exceptions;
@@ -14,14 +13,14 @@ public class MovieSearchService(
     IClientInfoProvider clientInfoProvider,
     IDateTimeProvider dateTimeProvider) : IMovieSearchService
 {
-    public async Task<MovieSearchResponseDto> SearchByTokenAsync(string searchToken, CancellationToken cancellationToken = default)
+    public async Task<MovieSearchResponse> SearchByTokenAsync(string searchToken, CancellationToken cancellationToken = default)
     {
         var (movieSearchResponseDto, processingTime) = await SearchByTokenInternalAsync(searchToken, cancellationToken);
 
         return movieSearchResponseDto;
     }
 
-    private async Task<(MovieSearchResponseDto, TimeSpan)> SearchByTokenInternalAsync(string searchToken, CancellationToken cancellationToken = default)
+    private async Task<(MovieSearchResponse, TimeSpan)> SearchByTokenInternalAsync(string searchToken, CancellationToken cancellationToken = default)
     {
         List<string> errors = new();
         var sw = Stopwatch.StartNew();
@@ -33,7 +32,7 @@ public class MovieSearchService(
             try
             {
                 movieSearchResponse = await provider.SearchByToken(searchToken, cancellationToken);
-                return (MovieSearchResponseDto.FromDomainModel(movieSearchResponse), sw.Elapsed);
+                return (movieSearchResponse, sw.Elapsed);
             }
             catch (MovieNotFoundException ex)
             {

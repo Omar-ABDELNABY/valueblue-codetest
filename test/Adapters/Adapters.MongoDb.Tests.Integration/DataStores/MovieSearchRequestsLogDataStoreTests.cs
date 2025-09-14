@@ -108,36 +108,32 @@ public class MovieSearchRequestsLogDataStoreTests : TestBase
         MovieSearchRequestLogItem item1Day1,
         MovieSearchRequestLogItem item2Day1,
         MovieSearchRequestLogItem itemDay2,
-        MovieSearchRequestLogItem itemOutsideWindow,
         DateTime dateInsideWindow,
-        DateTime dateOutsideWindow,
         uint timestampInMilliseconds)
     {
         // Arrange
+        var sut = GetService<IMovieSearchRequestsLogPort>();
+        // Cleanup
         var day1 = DateOnly.FromDateTime(dateInsideWindow);
         var day2 = day1.AddDays(1);
 
-        var sut = GetService<IMovieSearchRequestsLogPort>();
 
         var day1Start = new DateTimeOffset(dateInsideWindow.Year, dateInsideWindow.Month, dateInsideWindow.Day, 0, 0, 0, TimeSpan.Zero);
         var day1End = day1Start.AddDays(1).AddTicks(-1);
         var day2Start = day1Start.AddDays(1);
-        var dayOutsideWindow = new DateTimeOffset(dateOutsideWindow.Year, dateOutsideWindow.Month, dateOutsideWindow.Day, 0, 0, 0, TimeSpan.Zero);
 
         item1Day1 = item1Day1 with { TimeStamp = day1Start, ProcessingTime = TimeSpan.FromMilliseconds(timestampInMilliseconds) };
         item2Day1 = item2Day1 with { TimeStamp = day1End, ProcessingTime = TimeSpan.FromMilliseconds(timestampInMilliseconds) };
         itemDay2 = itemDay2 with { TimeStamp = day2Start, ProcessingTime = TimeSpan.FromMilliseconds(timestampInMilliseconds) };
-        itemOutsideWindow = itemOutsideWindow with { TimeStamp = dayOutsideWindow, ProcessingTime = TimeSpan.FromMilliseconds(timestampInMilliseconds) };
+
+        await CleanAllData(sut);
 
         await sut.AddAsync(item1Day1);
         await sut.AddAsync(item2Day1);
         await sut.AddAsync(itemDay2);
-        await sut.AddAsync(itemOutsideWindow);
 
         // Act
-        var results = await sut.GetMovieSearchDailyUsageAsync(
-            DateOnly.FromDateTime(dateInsideWindow),
-            DateOnly.FromDateTime(dateInsideWindow.AddDays(1)));
+        var results = await sut.GetMovieSearchDailyUsageAsync();
 
         // Assert
         results.Should().HaveCount(2);
@@ -145,5 +141,14 @@ public class MovieSearchRequestsLogDataStoreTests : TestBase
         results[0].Count.Should().Be(2);
         results[1].Date.Should().Be(day2);
         results[1].Count.Should().Be(1);
+    }
+
+    private static async Task CleanAllData(IMovieSearchRequestsLogPort sut)
+    {
+        var allItems = await sut.GetAllAsync();
+        foreach (var item in allItems)
+        {
+            await sut.DeleteAsync(item.Id);
+        }
     }
 }
