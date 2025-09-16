@@ -1,3 +1,4 @@
+using Adapters.OmdbApiClient.Clients;
 using Adapters.OmdbApiClient.Configuration;
 using Adapters.OmdbApiClient.Constants;
 using Adapters.OmdbApiClient.DelegatingHandlers;
@@ -14,6 +15,8 @@ public static class ServiceCollectionExtensions
 
         services.AddTransient<ErrorLogHandler>();
 
+        services.AddMemoryCache();
+
         services.AddHttpClient(ClientConstants.OmdbApiClientName, client =>
             {
                 client.BaseAddress = new Uri(settings.BaseUrl);
@@ -22,6 +25,8 @@ public static class ServiceCollectionExtensions
             .AddHttpMessageHandler<ErrorLogHandler>();
 
         services.AddScoped<IMovieSearchPort, Clients.OmdbApiClient>();
+
+        services.Decorate<IMovieSearchPort, CachedOmdbApiClient>();
 
         return services;
     }
